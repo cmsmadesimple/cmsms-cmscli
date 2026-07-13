@@ -1,0 +1,39 @@
+# Build output
+cmscli.phar
+src-extracted/cmscli.phar
+
+# Dependencies (installed via composer)
+src-extracted/vendor/
+
+# Box phar-builder internals
+src-extracted/.box/
+
+# IDE and editor files
+.kiro/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local dev scripts and experiments
+batch_install*.sh
+batch_remove.sh
+batch_retry*.sh
+check_deps.sh
+cleanup_batch*.sh
+debug_login.sh
+forge_list.php
+rebuild.php
+run_batch_c.sh
+test_modules.sh
+
+# Original pre-upgrade source
+original/
+
+# SVN history
+svn/
+
+# Articles/notes
+articles/

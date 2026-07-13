@@ -1,0 +1,27 @@
+{
+    "name": "cmsms/cmscli",
+    "description": "Command line interface for CMS Made Simple",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Robert Campbell",
+            "email": "calguy1000@cmsmadesimple.org"
+        }
+    ],
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "ulrichsg/getopt-php": "^4.0",
+        "ext-mbstring": "*",
+        "ext-curl": "*",
+        "ext-pdo": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "CMSMS\\CLI\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
