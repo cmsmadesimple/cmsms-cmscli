@@ -17,23 +17,6 @@ src-extracted/.box/
 Thumbs.db
 .DS_Store
 
-# Local dev scripts and experiments
-batch_install*.sh
-batch_remove.sh
-batch_retry*.sh
-check_deps.sh
-cleanup_batch*.sh
-debug_login.sh
-forge_list.php
-rebuild.php
-run_batch_c.sh
-test_modules.sh
-
-# Original pre-upgrade source
-original/
-
-# SVN history
+# Local testing/scratch directory
+test/
 svn/
-
-# Articles/notes
-articles/
