@@ -1,5 +1,4 @@
-# Build output
-cmscli.phar
+# Build output (keep src-extracted copy ignored)
 src-extracted/cmscli.phar
 
 # Dependencies (installed via composer)
