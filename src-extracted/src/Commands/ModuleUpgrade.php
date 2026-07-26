@@ -40,26 +40,25 @@ class ModuleUpgrade extends Command
 
         $installed_version = $info[$module_name]['version'];
 
-        // Get filesystem version from module class
-        $mod = \cms_utils::get_module($module_name);
-        if (!$mod) {
-            throw new \RuntimeException("Cannot load module '$module_name'");
-        }
-        $fs_version = $mod->GetVersion();
-
-        // Check if upgrade needed
-        if (version_compare($installed_version, $fs_version) >= 0) {
-            echo "Module '$module_name' is already at version $installed_version.\n";
-            return;
+        // Perform upgrade (ModuleOperations handles force-loading internally)
+        $result = $modops->UpgradeModule($module_name);
+        if (!is_array($result) || !isset($result[0])) {
+            $result = [false, 'Module upgrade failed'];
         }
 
-        // Perform upgrade
-        $result = $modops->UpgradeModule($module_name, $fs_version);
-        if (is_array($result) && !$result[0]) {
+        if ($result[0] == false) {
             $msg = $result[1] ?? 'Unknown upgrade error';
             throw new \RuntimeException($msg);
         }
 
-        echo "Module '$module_name' upgraded from $installed_version to $fs_version.\n";
+        // Check if version actually changed
+        $mod = $modops->get_module_instance($module_name, '', true);
+        $new_version = $mod ? $mod->GetVersion() : $installed_version;
+
+        if (version_compare($installed_version, $new_version) >= 0) {
+            echo "Module '$module_name' is already at version $installed_version.\n";
+        } else {
+            echo "Module '$module_name' upgraded from $installed_version to $new_version.\n";
+        }
     }
 }
