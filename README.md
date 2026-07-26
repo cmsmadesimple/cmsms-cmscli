@@ -2,6 +2,7 @@
 
 **Version:** 2.0.0  
 **Author:** Magal Hezi / Pixel Solutions  
+**Original Author:** Robert Campbell (calguy1000)  
 **License:** GPLv2  
 **Requires:** CMSMS 2.2.14+, PHP 7.4+  
 
@@ -799,3 +800,63 @@ public function get_cli_commands(\CMSMS\CLI\App $app)
 ```
 
 Commands must extend `\CMSMS\CLI\GetOptExt\Command`.
+
+
+## Contributing
+
+### Requirements
+
+- PHP 7.4+ (CLI)
+- [humbug/box](https://github.com/box-project/box) (phar compiler)
+- A working CMSMS 2.2.14+ installation for testing
+
+### Source Structure
+
+```
+src-extracted/
+├── bin/cmscli              # Entry point script
+├── src/
+│   ├── App.php             # Main application bootstrap
+│   ├── Commands/           # All command implementations
+│   ├── GetOptExt/          # Extended getopt-php classes
+│   └── resources/          # Help templates
+├── vendor/                 # Composer dependencies (ulrichsg/getopt-php)
+├── box.json                # Phar build configuration
+└── composer.json           # Project dependencies
+```
+
+### Adding a New Command
+
+1. Create a new file in `src-extracted/src/Commands/`
+2. Extend `\CMSMS\CLI\GetOptExt\Command`
+3. Register it in `src-extracted/src/App.php` (the `_load_commands()` method)
+
+### Building the Phar
+
+After making changes to the source:
+
+```bash
+bash build.sh
+```
+
+Or manually:
+
+```bash
+cd src-extracted/
+php -d phar.readonly=0 ~/.config/composer/vendor/bin/box compile
+cp cmscli.phar ../cmscli.phar
+```
+
+### Testing
+
+Test against a live CMSMS installation:
+
+```bash
+cd /var/www/mysite
+php /path/to/cmscli.phar --nopermcheck site-info
+```
+
+### Repository
+
+- Source: [github.com/cmsmadesimple/cmsms-cmscli](https://github.com/cmsmadesimple/cmsms-cmscli)
+- Issues and pull requests welcome
