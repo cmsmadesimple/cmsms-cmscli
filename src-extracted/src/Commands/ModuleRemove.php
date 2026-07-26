@@ -15,8 +15,8 @@ class ModuleRemove extends Command
 {
     public function __construct( App $app )
     {
-        parent::__construct( $app, 'module-remove' );
-        $this->setDescription('Uninstall a module and delete its files');
+        parent::__construct( $app, 'module-purge' );
+        $this->setDescription('Uninstall a module AND delete its files from disk (destructive)');
         $this->addOperand( new Operand( 'module', Operand::REQUIRED ) );
         $this->addOption( Option::Create('f', 'force')
             ->setDescription('Force removal even if other modules depend on this one') );
@@ -66,7 +66,7 @@ class ModuleRemove extends Command
             $this->recursiveDelete($module_dir);
         }
 
-        echo "Module '$module_name' removed.\n";
+        echo "Module '$module_name' purged (uninstalled and files deleted).\n";
     }
 
     private function recursiveDelete(string $dir): void

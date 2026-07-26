@@ -562,11 +562,11 @@ cmscli module-uninstall ModuleName
 cmscli module-uninstall ModuleName -f    # Force (skip safety checks)
 ```
 
-#### module-remove
-Uninstall a module AND delete its files from disk.
+#### module-purge
+Uninstall a module AND delete its files from disk. **Destructive.**
 ```bash
-cmscli module-remove ModuleName
-cmscli module-remove ModuleName -f    # Force
+cmscli module-purge ModuleName
+cmscli module-purge ModuleName -f    # Force
 ```
 
 #### module-activate / module-deactivate
@@ -586,6 +586,15 @@ Upgrade a module to its latest available version.
 ```bash
 cmscli module-upgrade ModuleName
 ```
+
+#### module-install-xml
+Install a module from a local XML package file.
+```bash
+cmscli module-install-xml /path/to/ModuleName-1.0.xml
+cmscli module-install-xml ModuleName-1.0.xml             # Relative to CMS root
+```
+
+Extracts the XML package into `modules/`, then installs. Useful for deploying modules packaged with `module-package-xml` without needing the Forge.
 
 #### module-package-xml
 Package an installed module into an XML distribution file.
