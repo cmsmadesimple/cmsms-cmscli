@@ -441,6 +441,33 @@ cmscli route-list -m News     # Filter by module
 
 **Output columns:** Route Pattern, Module, Key2, Created
 
+#### route-add
+Add a static route.
+```bash
+cmscli route-add '/products/(?P<slug>[a-z0-9-]+)$' StoreFront
+cmscli route-add '/api/callback' MyModule --absolute    # Exact string, not regex
+cmscli route-add '/webhook' MyModule --key2 handler     # With optional key2
+```
+
+| Option | Description |
+|--------|-------------|
+| `--absolute` | Treat pattern as exact string match (not regex) |
+| `--key2 <value>` | Optional key2 value |
+| `--key3 <value>` | Optional key3 value |
+
+Validates that the module exists and the route is not a duplicate.
+
+#### route-delete
+Delete a static route.
+```bash
+cmscli route-delete '/products/(?P<slug>[a-z0-9-]+)$'
+cmscli route-delete '/test' -m News    # Specify module if ambiguous
+```
+
+| Option | Short | Description |
+|--------|-------|-------------|
+| `--module <name>` | `-m` | Specify module when multiple routes share the same pattern |
+
 ---
 
 ### Preferences
@@ -466,6 +493,28 @@ cmscli pref-set custom_setting value123
 ```
 
 If the preference doesn't exist, it is created.
+
+#### module-pref-get
+Read module preferences via the module's `GetPreference()` method.
+```bash
+cmscli module-pref-get StoreFrontPayPal paypal_testmode     # Get single value
+cmscli module-pref-get StoreFrontPayPal --list              # List all prefs for module
+cmscli module-pref-get StoreFrontPayPal --search sandbox    # Search by pattern
+```
+
+| Option | Short | Description |
+|--------|-------|-------------|
+| `--list` | `-l` | List all preference names for the module |
+| `--search <pattern>` | `-s` | Search preferences by name pattern |
+
+Preference names are shown without the internal prefix (e.g. `paypal_testmode` not `StoreFrontPayPal_mapi_pref_paypal_testmode`).
+
+#### module-pref-set
+Set a module preference via the module's `SetPreference()` method.
+```bash
+cmscli module-pref-set StoreFrontPayPal paypal_testmode 0
+cmscli module-pref-set MeetSimple min_notice_hours 24
+```
 
 ---
 
@@ -501,6 +550,60 @@ cmscli jobs-run --force --verbose  # Show per-job progress
 ```
 
 This ensures background tasks (version checks, log cleanup, module tasks) run reliably even without incoming web traffic.
+
+---
+
+### Logs (Admin Log)
+
+#### log-list
+List admin log entries.
+```bash
+cmscli log-list                          # Last 50 entries
+cmscli log-list --limit 10              # Last 10 entries
+cmscli log-list --source Core           # Filter by source (item_name)
+cmscli log-list -m MeetSimple           # Short form
+cmscli log-list --user 1                # Filter by user_id
+cmscli log-list --search "password"     # Search action text
+cmscli log-list -b                      # Brief: timestamp + action only
+```
+
+| Option | Short | Description |
+|--------|-------|-------------|
+| `--limit <n>` | | Number of entries to show (default: 50) |
+| `--source <name>` | `-m` | Filter by source/item_name (e.g. Core, Module, MeetSimple) |
+| `--user <id>` | `-u` | Filter by user_id |
+| `--search <text>` | `-s` | Search action text (LIKE %pattern%) |
+| `--brief` | `-b` | Brief output: timestamp and action only |
+
+**Output columns:** Timestamp, User, Source, Action
+
+#### log-add
+Add an entry to the admin log via the `audit()` function.
+```bash
+cmscli log-add MyModule "Deployed new version"
+cmscli log-add cmscli "Ran backup script" --item-id 42
+cmscli log-add Core "Manual cache clear" --user-id 3
+```
+
+| Option | Short | Description |
+|--------|-------|-------------|
+| `--item-id <n>` | `-i` | Item ID (default: -1) |
+| `--user-id <n>` | `-u` | User ID (default: 1) |
+
+#### log-clear
+Clear admin log entries. Requires at least one filter to prevent accidental deletion.
+```bash
+cmscli log-clear --older-than 30              # Delete entries older than 30 days
+cmscli log-clear --module Core                # Delete all entries from source
+cmscli log-clear --older-than 7 --module News # Combined filters
+cmscli log-clear --all                        # Delete ALL entries
+```
+
+| Option | Short | Description |
+|--------|-------|-------------|
+| `--older-than <days>` | | Delete entries older than N days |
+| `--module <name>` | `-m` | Delete entries for this source/module |
+| `--all` | | Delete ALL log entries |
 
 ---
 
