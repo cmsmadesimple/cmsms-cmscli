@@ -1,6 +1,6 @@
 # cmscli - CMS Made Simple Command Line Interface
 
-**Version:** 2.0.1  
+**Version:** 2.0.2  
 **Author:** Magal Hezi / Pixel Solutions  
 **Original Author:** Robert Campbell (calguy1000)  
 **License:** GPLv2  

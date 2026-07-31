@@ -181,8 +181,24 @@ class ModulePackageXml extends Command
             ];
         }
 
-        // Always exclude .git (including submodules) and archive files
+        // Always exclude .git and related files
         $patterns[] = '.git';
+        $patterns[] = '.gitignore';
+        $patterns[] = '.gitattributes';
+        $patterns[] = '.gitmodules';
+        $patterns[] = '.gitkeep';
+        // AI agent folders
+        $patterns[] = '.kiro';
+        $patterns[] = '.claude';
+        $patterns[] = '.amazonq';
+        $patterns[] = '.cursor';
+        $patterns[] = '.copilot';
+        // IDE folders
+        $patterns[] = '.vscode';
+        $patterns[] = '.vs';
+        $patterns[] = '.idea';
+        // Distribution meta
+        $patterns[] = '.distignore';
         $patterns = array_unique($patterns);
 
         return $patterns;
@@ -224,6 +240,9 @@ class ModulePackageXml extends Command
     private function isExcluded(string $basename, string $relative_path, array $patterns): bool
     {
         foreach ($patterns as $pattern) {
+            // Strip trailing slash (git convention for directories)
+            $pattern = rtrim($pattern, '/');
+
             // Exact basename match
             if ($basename === $pattern) return true;
 
