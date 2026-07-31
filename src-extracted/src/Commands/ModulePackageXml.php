@@ -132,6 +132,13 @@ class ModulePackageXml extends Command
             $xml .= "\t</requires>\n";
         }
 
+        // Root directory entry (required by ExpandXMLPackage which only writes
+        // files when the module directory already exists - the first entry triggers mkdir)
+        $xml .= "\t<file>\n";
+        $xml .= "\t\t<filename>/</filename>\n";
+        $xml .= "\t\t<isdir>1</isdir>\n";
+        $xml .= "\t</file>\n";
+
         foreach ($files as $file) {
             // Strip module dir prefix
             $relative = $file;

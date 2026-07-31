@@ -6,7 +6,7 @@ use \CMSMS\CLI\GetOptExt\Option;
 
 class App
 {
-    const VERSION = '2.0.2';
+    const VERSION = '2.0.3';
     const MIN_CMS_VERSION = '2.2.14';
 
     private $_getopt;

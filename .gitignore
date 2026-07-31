@@ -16,6 +16,9 @@ src-extracted/.box/
 Thumbs.db
 .DS_Store
 
+# Forge assets (icons, banners)
+assets/
+
 # Local testing/scratch directory
 test/
 svn/
